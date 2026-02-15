@@ -22,15 +22,25 @@ export class ChatGateway {
         return queueData; 
     }
 
+    @SubscribeMessage('join')
+    handleJoinRoom(
+        @MessageBody() data: { roomId: string },
+        @ConnectedSocket() client: Socket
+    ) {
+        client.join(data.roomId);
+    }
+
     @SubscribeMessage('chit')
     handleMessage(
         @MessageBody() data: ChatMessageRequest,
         @ConnectedSocket() client: Socket
     ) {
+        let date = new Date();
         let messageData: ChatMessageResponse = {
+            messageId: date.getSeconds().toString() + date.getMilliseconds().toString(),
             message: data.message,
-            userId: data.userId,
-            dateTime: new Date().toDateString()
+            senderId: data.senderId,
+            dateTime: date.toDateString()
         }
         this.server.to(data.roomId).emit("chat", messageData);
     }

@@ -4,7 +4,7 @@ export class ChatMessageRequest {
 
     message: string;
 
-    userId: string;
+    senderId: string;
 
     roomId: string;
 
@@ -13,9 +13,11 @@ export class ChatMessageRequest {
 
 export class ChatMessageResponse {
 
+    messageId: string;
+
     message: string;
 
-    userId: string;
+    senderId: string;
 
     dateTime: string;
 
